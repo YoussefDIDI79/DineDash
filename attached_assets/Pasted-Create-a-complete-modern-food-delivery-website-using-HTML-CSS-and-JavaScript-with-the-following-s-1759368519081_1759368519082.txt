@@ -1,0 +1,130 @@
+Create a complete, modern food delivery website using HTML, CSS, and JavaScript with the following specifications:
+
+**Overall Design:**
+- Modern design with Glassmorphism effect and elegant Dark Mode
+- Warm, appetizing color palette (orange, red, gold gradients)
+- Smooth scroll animations and micro-interactions
+- 100% responsive design (Mobile, Tablet, Desktop)
+- Beautiful typography (Poppins, Inter fonts)
+- Interactive elements that feel alive and dynamic
+
+**Hero Section:**
+- Animated background with food imagery or gradient
+- Bold headline with typing animation effect
+- Smart search bar with autocomplete suggestions
+- Filter icons (cuisine type, price, rating, delivery time)
+- Prominent CTA button with hover effects
+- Floating food images with parallax effect
+
+**Features Section:**
+- Grid of 6-8 key features with icons
+- Animated cards that flip or lift on hover
+- Icons: Fast delivery, Live tracking, Multiple payments, Best prices, Quality guarantee, 24/7 support
+- Each card with icon, title, and short description
+
+**Popular Restaurants Section:**
+- Horizontal scrollable carousel with 10+ restaurant cards
+- Each card shows: Restaurant logo, name, rating (stars), cuisine type, delivery time, minimum order
+- Hover effect reveals "Order Now" button
+- Smooth infinite scroll animation
+
+**Trending Dishes Section:**
+- Masonry grid layout of food items
+- Each card displays: High-quality food image, dish name, restaurant name, price, discount badge
+- Heart icon for favorites with animation
+- "Add to Cart" button appears on hover
+- Filter tabs (All, Pizza, Burgers, Sushi, Desserts, Drinks)
+
+**How It Works Section:**
+- 4-step process with animated timeline
+- Steps: Browse → Select → Pay → Enjoy
+- Animated icons and connecting lines
+- Numbers in circles with gradient background
+
+**Categories Section:**
+- 12+ cuisine categories in circular icons
+- Categories: Italian, Chinese, Indian, Mexican, Japanese, Arabic, Fast Food, Healthy, Seafood, Desserts, Breakfast, BBQ
+- Icons rotate or zoom on hover
+- Click to filter restaurants
+
+**Special Offers Section:**
+- Banner slider with promotional deals
+- Countdown timer for limited offers
+- Discount badges (30% OFF, Buy 1 Get 1, Free Delivery)
+- Vibrant gradient backgrounds
+
+**Testimonials Section:**
+- Customer reviews in card carousel
+- 5-star ratings with animated stars
+- Customer photos (circular avatars)
+- Quote marks and beautiful typography
+- Auto-play slider with navigation dots
+
+**Mobile App Section:**
+- Split layout: App mockup on one side, benefits on other
+- Download buttons (App Store, Google Play)
+- QR code for quick download
+- Floating phone mockup with screen animations
+
+**Newsletter Section:**
+- Eye-catching heading "Get 20% OFF on First Order"
+- Email input field with modern design
+- Animated subscribe button
+- Background with food pattern or gradient
+
+**Footer:**
+- 4 columns: About Us, Quick Links, Contact Info, Social Media
+- Location map integration or icon
+- Social media icons with hover effects
+- Payment method icons (Visa, Mastercard, PayPal, etc.)
+- Copyright and language selector
+
+**Interactive Features:**
+- Sticky navigation bar that changes on scroll
+- Shopping cart icon with item counter badge
+- Smooth page transitions and animations
+- Loading animations for images
+- Toaster notifications for actions
+- Modal popups for restaurant/dish details
+- Real-time order tracking simulation
+
+**Advanced Functionality:**
+- Filter and sort restaurants/dishes
+- Search with real-time results
+- Add to cart with quantity selector
+- Favorite/wishlist functionality
+- Price calculator
+- Delivery location selector
+- Dark/Light mode toggle
+- Multi-language support (English/Arabic)
+- Lazy loading for images
+- Smooth scroll to sections
+
+**Performance & UX:**
+- Fast loading with optimized images
+- Skeleton loaders while content loads
+- Error states with friendly messages
+- Empty states with call-to-action
+- Accessibility features (ARIA labels)
+- SEO-friendly structure
+
+**Color Scheme:**
+Primary: #FF6B35 (Orange)
+Secondary: #FFD23F (Gold)
+Accent: #E63946 (Red)
+Dark: #1A1A2E
+Background: #0F0F1E
+Cards: rgba(255,255,255,0.05) with backdrop blur
+
+**Animations to Include:**
+- Fade in on scroll
+- Slide from left/right
+- Scale on hover
+- Rotate elements
+- Gradient shift animations
+- Parallax scrolling effects
+- Floating elements
+- Pulse effects on buttons
+- Skeleton loading shimmer
+
+Make it look premium, modern, and make users say "WOW!" when they see it. Focus on creating an immersive, interactive experience that combines the best features of Uber Eats, DoorDash, Deliveroo, and Talabat into one amazing platform.
