@@ -1,6 +1,9 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { useToast } from "@/hooks/use-toast";
 import RestaurantCard from "./RestaurantCard";
 
 const restaurants = [
@@ -16,8 +19,17 @@ const restaurants = [
   { name: "Fresh Salads", cuisine: "Healthy", rating: 4.5, deliveryTime: "15-20 min", minOrder: "$12", logo: "FS" },
 ];
 
+const menuItems = [
+  { name: "Margherita Pizza", price: 18.99, image: "🍕" },
+  { name: "Pepperoni Pizza", price: 20.99, image: "🍕" },
+  { name: "Veggie Supreme", price: 19.99, image: "🍕" },
+  { name: "BBQ Chicken", price: 22.99, image: "🍕" },
+];
+
 export default function RestaurantsSection() {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const [selectedRestaurant, setSelectedRestaurant] = useState<typeof restaurants[0] | null>(null);
+  const { toast } = useToast();
 
   const scroll = (direction: "left" | "right") => {
     if (scrollContainerRef.current) {
@@ -27,6 +39,17 @@ export default function RestaurantsSection() {
         behavior: "smooth",
       });
     }
+  };
+
+  const handleOrderClick = (restaurant: typeof restaurants[0]) => {
+    setSelectedRestaurant(restaurant);
+  };
+
+  const handleAddToCart = (item: typeof menuItems[0]) => {
+    toast({
+      title: "Added to cart",
+      description: `${item.name} from ${selectedRestaurant?.name}`,
+    });
   };
 
   return (
@@ -58,11 +81,45 @@ export default function RestaurantsSection() {
             <RestaurantCard
               key={index}
               {...restaurant}
-              onOrderClick={() => console.log(`Order from ${restaurant.name}`)}
+              onOrderClick={() => handleOrderClick(restaurant)}
             />
           ))}
         </div>
       </div>
+
+      <Dialog open={!!selectedRestaurant} onOpenChange={() => setSelectedRestaurant(null)}>
+        <DialogContent className="max-w-2xl">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-poppins">
+              {selectedRestaurant?.name}
+            </DialogTitle>
+          </DialogHeader>
+          <div className="py-4">
+            <div className="flex items-center gap-4 mb-6 text-sm text-muted-foreground">
+              <Badge>{selectedRestaurant?.cuisine}</Badge>
+              <span>⭐ {selectedRestaurant?.rating}</span>
+              <span>🕐 {selectedRestaurant?.deliveryTime}</span>
+              <span>💵 Min: {selectedRestaurant?.minOrder}</span>
+            </div>
+
+            <h3 className="font-semibold text-lg mb-4">Popular Items</h3>
+            <div className="grid grid-cols-2 gap-4">
+              {menuItems.map((item, index) => (
+                <div key={index} className="border border-border rounded-lg p-4">
+                  <div className="text-4xl mb-2">{item.image}</div>
+                  <h4 className="font-medium mb-1">{item.name}</h4>
+                  <div className="flex items-center justify-between">
+                    <span className="text-lg font-bold">${item.price}</span>
+                    <Button size="sm" onClick={() => handleAddToCart(item)}>
+                      Add
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }

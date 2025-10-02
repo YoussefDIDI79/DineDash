@@ -11,9 +11,13 @@ import TestimonialsSection from "@/components/TestimonialsSection";
 import MobileAppSection from "@/components/MobileAppSection";
 import NewsletterSection from "@/components/NewsletterSection";
 import Footer from "@/components/Footer";
+import BackToTop from "@/components/BackToTop";
+import LiveChatWidget from "@/components/LiveChatWidget";
+import OrderTrackingWidget from "@/components/OrderTrackingWidget";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { X, Minus, Plus } from "lucide-react";
+import { X, Minus, Plus, Package } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 interface CartItem {
@@ -25,6 +29,7 @@ interface CartItem {
 
 export default function Home() {
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isTrackingOpen, setIsTrackingOpen] = useState(false);
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const { toast } = useToast();
 
@@ -62,6 +67,16 @@ export default function Home() {
     );
   };
 
+  const handleCheckout = () => {
+    toast({
+      title: "Order Placed!",
+      description: "Your order is being prepared. Track it now!",
+    });
+    setIsCartOpen(false);
+    setCartItems([]);
+    setTimeout(() => setIsTrackingOpen(true), 1000);
+  };
+
   const totalPrice = cartItems.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
@@ -88,6 +103,17 @@ export default function Home() {
       </main>
 
       <Footer />
+      <BackToTop />
+      <LiveChatWidget />
+
+      <Button
+        onClick={() => setIsTrackingOpen(true)}
+        className="fixed bottom-8 right-24 z-40 h-12 gap-2 shadow-lg bg-gradient-to-r from-primary to-destructive hover:opacity-90"
+        data-testid="button-track-order"
+      >
+        <Package className="w-5 h-5" />
+        Track Order
+      </Button>
 
       <Sheet open={isCartOpen} onOpenChange={setIsCartOpen}>
         <SheetContent className="w-full sm:max-w-md">
@@ -161,6 +187,7 @@ export default function Home() {
 
                   <Button
                     className="w-full h-12 text-lg bg-gradient-to-r from-primary to-destructive hover:opacity-90 transition-opacity"
+                    onClick={handleCheckout}
                     data-testid="button-checkout"
                   >
                     Checkout
@@ -171,6 +198,15 @@ export default function Home() {
           </div>
         </SheetContent>
       </Sheet>
+
+      <Dialog open={isTrackingOpen} onOpenChange={setIsTrackingOpen}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>Order Tracking</DialogTitle>
+          </DialogHeader>
+          <OrderTrackingWidget />
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

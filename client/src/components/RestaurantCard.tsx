@@ -54,7 +54,7 @@ export default function RestaurantCard({
       </div>
 
       <Button
-        className="w-full opacity-0 group-hover:opacity-100 transition-opacity"
+        className="w-full"
         onClick={onOrderClick}
         data-testid="button-order-now"
       >

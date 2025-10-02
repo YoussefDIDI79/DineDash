@@ -41,37 +41,27 @@ export default function Navbar({ cartItemCount = 0, onCartClick }: NavbarProps) 
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
         <div className="flex items-center justify-between h-full">
-          <Link href="/">
-            <a className="flex items-center gap-2">
-              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-destructive flex items-center justify-center">
-                <span className="text-2xl font-bold text-white">F</span>
-              </div>
-              <span className="text-2xl font-poppins font-bold bg-gradient-to-r from-primary to-destructive bg-clip-text text-transparent">
-                FoodHub
-              </span>
-            </a>
+          <Link href="/" className="flex items-center gap-2">
+            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-destructive flex items-center justify-center">
+              <span className="text-2xl font-bold text-white">F</span>
+            </div>
+            <span className="text-2xl font-poppins font-bold bg-gradient-to-r from-primary to-destructive bg-clip-text text-transparent">
+              FoodHub
+            </span>
           </Link>
 
           <div className="hidden md:flex items-center gap-8">
-            <Link href="/">
-              <a className={`font-medium transition-colors ${location === "/" ? "text-primary" : "text-foreground hover:text-primary"}`} data-testid="link-home">
-                Home
-              </a>
+            <Link href="/" className={`font-medium transition-colors ${location === "/" ? "text-primary" : "text-foreground hover:text-primary"}`} data-testid="link-home">
+              Home
             </Link>
-            <Link href="/restaurants">
-              <a className={`font-medium transition-colors ${location === "/restaurants" ? "text-primary" : "text-foreground hover:text-primary"}`} data-testid="link-restaurants">
-                Restaurants
-              </a>
+            <Link href="/restaurants" className={`font-medium transition-colors ${location === "/restaurants" ? "text-primary" : "text-foreground hover:text-primary"}`} data-testid="link-restaurants">
+              Restaurants
             </Link>
-            <Link href="/offers">
-              <a className={`font-medium transition-colors ${location === "/offers" ? "text-primary" : "text-foreground hover:text-primary"}`} data-testid="link-offers">
-                Offers
-              </a>
+            <Link href="/offers" className={`font-medium transition-colors ${location === "/offers" ? "text-primary" : "text-foreground hover:text-primary"}`} data-testid="link-offers">
+              Offers
             </Link>
-            <Link href="/help">
-              <a className={`font-medium transition-colors ${location === "/help" ? "text-primary" : "text-foreground hover:text-primary"}`} data-testid="link-help">
-                Help
-              </a>
+            <Link href="/help" className={`font-medium transition-colors ${location === "/help" ? "text-primary" : "text-foreground hover:text-primary"}`} data-testid="link-help">
+              Help
             </Link>
           </div>
 
@@ -120,25 +110,17 @@ export default function Navbar({ cartItemCount = 0, onCartClick }: NavbarProps) 
       {isMobileMenuOpen && (
         <div className="md:hidden bg-card border-t border-border">
           <div className="px-4 py-3 space-y-2">
-            <Link href="/">
-              <a className="block py-2 text-foreground hover:text-primary transition-colors" data-testid="link-mobile-home">
-                Home
-              </a>
+            <Link href="/" className="block py-2 text-foreground hover:text-primary transition-colors" data-testid="link-mobile-home">
+              Home
             </Link>
-            <Link href="/restaurants">
-              <a className="block py-2 text-foreground hover:text-primary transition-colors" data-testid="link-mobile-restaurants">
-                Restaurants
-              </a>
+            <Link href="/restaurants" className="block py-2 text-foreground hover:text-primary transition-colors" data-testid="link-mobile-restaurants">
+              Restaurants
             </Link>
-            <Link href="/offers">
-              <a className="block py-2 text-foreground hover:text-primary transition-colors" data-testid="link-mobile-offers">
-                Offers
-              </a>
+            <Link href="/offers" className="block py-2 text-foreground hover:text-primary transition-colors" data-testid="link-mobile-offers">
+              Offers
             </Link>
-            <Link href="/help">
-              <a className="block py-2 text-foreground hover:text-primary transition-colors" data-testid="link-mobile-help">
-                Help
-              </a>
+            <Link href="/help" className="block py-2 text-foreground hover:text-primary transition-colors" data-testid="link-mobile-help">
+              Help
             </Link>
           </div>
         </div>
