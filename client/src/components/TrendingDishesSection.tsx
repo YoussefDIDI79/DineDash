@@ -16,7 +16,11 @@ const dishes = [
   { name: "Carbonara Pasta", restaurant: "Italian Bistro", price: 16.99, discount: 0, image: "🍝", category: "Pasta" },
 ];
 
-export default function TrendingDishesSection() {
+interface TrendingDishesSectionProps {
+  onAddToCart?: (item: { name: string; price: number }) => void;
+}
+
+export default function TrendingDishesSection({ onAddToCart }: TrendingDishesSectionProps) {
   const [activeCategory, setActiveCategory] = useState("All");
 
   const filteredDishes =
@@ -48,14 +52,17 @@ export default function TrendingDishesSection() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {filteredDishes.map((dish, index) => (
-            <DishCard
-              key={index}
-              {...dish}
-              onAddToCart={() => console.log(`Added ${dish.name} to cart`)}
-              onToggleFavorite={(isFav) => console.log(`${dish.name} favorite:`, isFav)}
-            />
-          ))}
+          {filteredDishes.map((dish, index) => {
+            const discountedPrice = dish.discount ? dish.price - (dish.price * dish.discount) / 100 : dish.price;
+            return (
+              <DishCard
+                key={index}
+                {...dish}
+                onAddToCart={() => onAddToCart?.({ name: dish.name, price: discountedPrice })}
+                onToggleFavorite={(isFav) => console.log(`${dish.name} favorite:`, isFav)}
+              />
+            );
+          })}
         </div>
       </div>
     </section>

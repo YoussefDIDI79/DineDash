@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { useToast } from "@/hooks/use-toast";
 
 const offers = [
   {
@@ -11,6 +12,7 @@ const offers = [
     badge: "30% OFF",
     gradient: "from-primary via-chart-2 to-destructive",
     timeLeft: 3600,
+    code: "FIRST30",
   },
   {
     title: "Buy 1 Get 1 Free",
@@ -18,6 +20,7 @@ const offers = [
     badge: "BOGO",
     gradient: "from-destructive via-pink-500 to-primary",
     timeLeft: 7200,
+    code: "BOGO2024",
   },
   {
     title: "Free Delivery",
@@ -25,12 +28,14 @@ const offers = [
     badge: "FREE",
     gradient: "from-chart-2 via-primary to-chart-3",
     timeLeft: 5400,
+    code: "FREEDEL",
   },
 ];
 
 export default function SpecialOffersSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [timeLeft, setTimeLeft] = useState(offers[activeIndex].timeLeft);
+  const { toast } = useToast();
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -54,6 +59,13 @@ export default function SpecialOffersSection() {
 
   const prevSlide = () => {
     setActiveIndex((prev) => (prev - 1 + offers.length) % offers.length);
+  };
+
+  const handleClaimOffer = () => {
+    toast({
+      title: "Offer Claimed!",
+      description: `Your code: ${offers[activeIndex].code}. Applied to your next order.`,
+    });
   };
 
   return (
@@ -95,6 +107,7 @@ export default function SpecialOffersSection() {
               <Button
                 size="lg"
                 className="bg-white text-primary hover:bg-white/90"
+                onClick={handleClaimOffer}
                 data-testid="button-claim-offer"
               >
                 Claim Offer Now

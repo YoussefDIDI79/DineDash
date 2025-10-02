@@ -14,6 +14,7 @@ import Footer from "@/components/Footer";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { X, Minus, Plus } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 interface CartItem {
   id: string;
@@ -24,10 +25,32 @@ interface CartItem {
 
 export default function Home() {
   const [isCartOpen, setIsCartOpen] = useState(false);
-  const [cartItems, setCartItems] = useState<CartItem[]>([
-    { id: "1", name: "Margherita Pizza", price: 18.99, quantity: 2 },
-    { id: "2", name: "Classic Burger", price: 12.99, quantity: 1 },
-  ]);
+  const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const { toast } = useToast();
+
+  const addToCart = (item: { name: string; price: number }) => {
+    setCartItems((items) => {
+      const existingItem = items.find((i) => i.name === item.name);
+      if (existingItem) {
+        toast({
+          title: "Item updated",
+          description: `${item.name} quantity increased`,
+        });
+        return items.map((i) =>
+          i.name === item.name ? { ...i, quantity: i.quantity + 1 } : i
+        );
+      } else {
+        toast({
+          title: "Added to cart",
+          description: `${item.name} has been added to your cart`,
+        });
+        return [
+          ...items,
+          { id: Date.now().toString(), name: item.name, price: item.price, quantity: 1 },
+        ];
+      }
+    });
+  };
 
   const updateQuantity = (id: string, delta: number) => {
     setCartItems((items) =>
@@ -55,7 +78,7 @@ export default function Home() {
         <HeroSection />
         <FeaturesSection />
         <RestaurantsSection />
-        <TrendingDishesSection />
+        <TrendingDishesSection onAddToCart={addToCart} />
         <HowItWorksSection />
         <CategoriesSection />
         <SpecialOffersSection />
